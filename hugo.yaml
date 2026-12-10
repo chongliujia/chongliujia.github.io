@@ -1,5 +1,5 @@
 baseURL: https://chongliujia.github.io
-languageCode: en-us
+locale: en-US
 title: Chongliu's blog
 subtitle: The blog is my learning notes
 theme: PaperMod
@@ -11,7 +11,6 @@ enableRobotsTXT: true
 pagination:
   pagerSize: 15
 
-math: true
 markup:
   defaultMarkdownHandler: goldmark
 
