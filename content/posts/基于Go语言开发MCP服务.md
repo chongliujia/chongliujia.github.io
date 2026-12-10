@@ -2,6 +2,8 @@
 title = '基于Go语言开发MCP服务'
 date = 2025-08-12T13:37:03+08:00
 draft = false
+categories = ['AI 工程']
+summary = '从 HTTP 服务、MCP 消息处理和工具注册入手，介绍 Go MCP 服务的架构、测试与部署。'
 +++
 
 这篇文章是记录我使用golang开发mcp服务，用在AI应用中。
@@ -27,9 +29,9 @@ MCP（Model Context Protocol）是一个开放标准，旨在为 AI 应用提供
 ![mcp整体架构图.png](/images/基于Go语言开发MCP服务/mcp整体架构图.png)
 
 ---
-### 核心组件：
+## 核心组件：
 
-#### 应用程序入口 (`cmd/server/main.go`)
+### 应用程序入口 (`cmd/server/main.go`)
 
 作为整个服务的启动点，负责：
 - 配置加载和验证
@@ -81,9 +83,9 @@ func main() {
 ```
 ---
 
-#### HTTP 服务器 (`internal/server/server.go`)
+### HTTP 服务器 (`internal/server/server.go`)
 
-##### 架构
+#### 架构
 
 ![http服务架构.png](/images/基于Go语言开发MCP服务/http服务架构.png)
 

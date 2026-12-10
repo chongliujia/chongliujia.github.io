@@ -2,10 +2,9 @@
 title = 'Reinforcement Learning Some Features'
 date = 2024-01-31T14:25:34-06:00
 draft = false
+categories = ['强化学习']
+summary = 'The core elements of reinforcement learning, from rewards and policies to value functions and models.'
 +++
-
-# Reinforcement Learning Notes
-
 
 Reinforcement learning takes the opposite tack, starting with a complete, interactive, goal-seeking agent. 
 

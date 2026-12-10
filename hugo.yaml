@@ -13,6 +13,24 @@ pagination:
 
 markup:
   defaultMarkdownHandler: goldmark
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$'], ['\[', '\]']]
+          inline: [['$', '$'], ['\(', '\)']]
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+
+cascade:
+  params:
+    showToc: true
+    useHugoToc: true
+  target:
+    kind: page
+    path: /posts/**
 
 menu:
   main:

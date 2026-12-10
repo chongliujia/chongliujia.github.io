@@ -1,0 +1,49 @@
+<style>
+  .mermaid-diagram {
+    overflow-x: auto;
+  }
+
+  .mermaid-diagram[data-rendered] {
+    margin-block: var(--content-gap);
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .mermaid-diagram > svg {
+    display: block;
+    height: auto;
+    margin-inline: auto;
+  }
+</style>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
+
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: "strict",
+    suppressErrorRendering: true,
+  });
+
+  for (const [index, diagram] of document.querySelectorAll(".mermaid-diagram").entries()) {
+    try {
+      const { svg } = await mermaid.render(`post-diagram-${index}`, diagram.textContent.trim());
+      const rendered = document.createElement("template");
+      rendered.innerHTML = svg;
+      const graphic = rendered.content.querySelector("svg");
+      const width = graphic.viewBox.baseVal.width;
+      if (width > 0) {
+        graphic.setAttribute("width", width);
+        graphic.style.maxWidth = "none";
+      }
+      diagram.replaceChildren(rendered.content);
+      diagram.dataset.rendered = "";
+      diagram.tabIndex = 0;
+      diagram.setAttribute("role", "region");
+      diagram.setAttribute("aria-label", "Mermaid diagram");
+    } catch (error) {
+      console.warn("Could not render the Mermaid diagram", error);
+    }
+  }
+</script>

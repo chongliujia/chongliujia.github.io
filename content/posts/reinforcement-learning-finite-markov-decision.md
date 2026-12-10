@@ -3,15 +3,15 @@ title = 'Reinforcement Learning --  Finite Markov Decision'
 date = 2024-02-13T12:45:27-06:00
 draft = false
 math = true
+categories = ['强化学习']
+summary = 'Finite Markov decision processes, returns, policies, value functions, and Bellman equations.'
 +++
 
-# Reinforcement Learning — Finite Markov Decision Processes (MDP)
-
-MDPs are a classical formalization of sequential decision making, where actions influence not just immediate rewards, but also subsequent situations, or states, and through those future rewards. Thus MDPs involve delayed reward and the need to tradeoff immediate and delayed reward. Whereas in bandit problems we estimated the value {{<keepit>}}$q_*(a)${{</keepit>}} of each action {{<keepit>}}$a${{</keepit>}}, in MDPs we estimate the value {{<keepit>}}$q_*(s, a)${{</keepit>}} of each action {{<keepit>}}$a${{</keepit>}} in each state s, or we estimate the value {{<keepit>}}$v_*(s)${{</keepit>}} of each state given optimal action selections. These state-dependent quantities are essential to accurately assigning credit for long-term consequences to individual action selections.
+Finite Markov decision processes (MDPs) are a classical formalization of sequential decision making, where actions influence not just immediate rewards, but also subsequent situations, or states, and through those future rewards. Thus MDPs involve delayed reward and the need to tradeoff immediate and delayed reward. Whereas in bandit problems we estimated the value {{<keepit>}}$q_*(a)${{</keepit>}} of each action {{<keepit>}}$a${{</keepit>}}, in MDPs we estimate the value {{<keepit>}}$q_*(s, a)${{</keepit>}} of each action {{<keepit>}}$a${{</keepit>}} in each state s, or we estimate the value {{<keepit>}}$v_*(s)${{</keepit>}} of each state given optimal action selections. These state-dependent quantities are essential to accurately assigning credit for long-term consequences to individual action selections.
 
 MDPs are a mathematically idealized form of the reinforcement learning problem for which precise theoretical statements can be made. The key elements of the problem’s mathematical structure, such as returns, value functions, and Bellman equations.
 
-# The Agent — Environment Interface
+## The Agent — Environment Interface
 
 MDPs are meant to be a straightforward framing of the problem of learning from interaction to achieve a goal. The learner and decision maker is called the agent. The thing it interacts with, comprising everything outside the agent, is called the environment. The agent selecting actions and the environment responding to these actions and presenting new situations to the agent. The environment also gives rise to rewards, special numerical values that the agent seeks to maximize over time through its choice of actions.
 
@@ -78,11 +78,11 @@ One signal to define the agent’s goal (the rewards);
 
 This framework may not be sufficient to represent all decision-learning problems usefully, but it has proved to be widely useful and applicable.
 
-# Goals and Rewards
+## Goals and Rewards
 
 In reinforcement learning, the purpose or goal of the agent is formalized in terms of a special signal, called the reward, passing from the environment to the agent. At each time step, the reward is a simple number, $R_t \in \mathbb R$. The agent’s goal is to maximize the total amount of reward it receives. The agent always learns to maximize its reward. If we want it to do something for us, we must provide rewards to it in such a way that in maximizing them the agent will also achieve our goals. It is thus critical that the rewards we set up truly indicate what we want accomplished. In particular, the reward signal is not the place to impart to the agent prior knowledge about how to achieve what we want it to do.
 
-# Returns and Episodes
+## Returns and Episodes
 
 The agent’s goals is to maximize the cumulative reward it receives in the long run. 
 
@@ -120,7 +120,7 @@ Note that this works for all time steps $t < T$, event if termination occurs at 
 
 Note that although the return $\sum_{k=0} ^\infty \gamma^k R_{t+k+1}$ is a sum of an infinite number of terms, it is still finite if the reward is nonzero and constant — if $\gamma < 1$. If the reward is a constant $+1$, then the return is $G_t = \sum_{k = 0} ^{\infty} \gamma^k = \frac {1} {1 - \gamma}$. 
 
-# Policies and Value Functions
+## Policies and Value Functions
 
 Almost all reinforcement learning algorithms involve estimating value functions (functions of states or of state-action pairs) that estimate how good it is for the agent to be in a given state.
 
@@ -162,7 +162,7 @@ Think of looking ahead from a state to its possible successor states, as suggest
 
 Above diagrams called backup diagrams, they diagram relationships that form the basis of the update or backup operations that are at the heart of reinforcement learning methods. These operations transfer value information back to a state (or a state-action pair) from its successor states (or state-action pairs). 
 
-# Optimal Policies and Optimal Value Functions
+## Optimal Policies and Optimal Value Functions
 
 Solving a reinforcement learning task means, roughly, finding a policy that achieves a lot of reward over the long run. For finite MDPs, we can precisely define an optimal policy in the following way. Value functions define a partial ordering over policies. A policy $\pi$ is defined to be better than or equal to a policy $\pi'$ if its expected return is greater than or equal to that of $\pi'$ for all states.
 
@@ -184,13 +184,13 @@ $$
 q_*(s, a) = \mathbb E[R_{t+1} + \gamma v_*(S_{t+1}) | S_t = s, A_t = a]
 $$
 {{</keepit>}}
-# Optimality and Approximation
+## Optimality and Approximation
 
 An agent learns an optimal policy has done very well, but in practice this rarely happens. For the kinds of tasks in which we are interested, optimal policies can be generated only with extreme computational cost. 
 
 The memory available is an important constraint. A large amount of memory is often required to build up approximations of value functions, policies, and models. In tasks with small, finite state sets, it is possible to from these approximations using arrays or tables with one entry for each state (or state-action pair). This we call the tabular case, and the corresponding methods we call tabular methods. In many cases of practical interest, however, there are far more states than could possibly be entries in a table. In these cases the functions must be approximated, using some sort of more compact parameterized function representation.
 
-# Summary
+## Summary
 
 Reinforcement learning is about learning from interaction how to behave in order to achieve a goal. The reinforcement learning agent and its environment interact over a sequence of discrete time steps. The specification of their interface defines a particular task: The actions are the choices made by the agent; the states are the basis for making the choices; and the rewards are the basis for evaluating the choices. Everything inside the agent is completely known and controllable by the agent; everything outside is incompletely controllable but may or may not be completely known. A policy is a stochastic rule by which the agent selects actions as a function of states. The agent’s objective is to maximize the amount of reward it receives over time.
 
@@ -202,6 +202,6 @@ A policy’s value functions assign to each state, or state-action pair, the exp
 
 If the agent has a complete and accurate environment model, the agent is typically unable to perform enough computation per time step to fully use it. The memory available is also an important constraint. Memory may be required to build up accurate approximations of value functions, policies, and models. In most cases of practical interest there are far more states than could possibly be entries in a table, and approximations must be made.
 
-# References
+## References
 
 1. Sutton, R. S., & Barto, A. G. (2018). Reinforcement learning: An introduction (2nd ed.).

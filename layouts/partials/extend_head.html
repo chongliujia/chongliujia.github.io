@@ -1,3 +1,11 @@
 {{ if or .Params.math .Site.Params.math }}
 {{ partial "math.html" . }}
 {{ end }}
+
+{{ if .IsPage }}
+  {{- /* Render the content before checking the flag set by the code block hook. */ -}}
+  {{- $_ := .Content -}}
+  {{- if .Store.Get "hasMermaid" }}
+    {{ partial "mermaid.html" . }}
+  {{ end }}
+{{ end }}

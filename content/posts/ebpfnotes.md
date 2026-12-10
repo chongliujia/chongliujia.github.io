@@ -2,9 +2,9 @@
 title = 'eBPF-notes'
 date = 2024-01-15T22:50:51-06:00
 draft = false
+categories = ['系统设计']
+summary = '从 eBPF map、尾调用、虚拟机和寄存器入手，记录 eBPF 程序在 Linux 内核中的运行方式。'
 +++
-
-# eBPF
 
 eBPF可以在不修改Linux内核模块的情况下，与内核进行交互。比如进行内核级别的系统监控。
 
