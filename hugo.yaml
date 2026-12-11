@@ -1,8 +1,32 @@
 baseURL: https://chongliujia.github.io
-locale: en-US
+defaultContentLanguage: zh
 title: Chongliu's blog
 subtitle: The blog is my learning notes
 theme: PaperMod
+
+languages:
+  zh:
+    label: 中文
+    locale: zh-CN
+    weight: 1
+  en:
+    label: English
+    locale: en-US
+    weight: 2
+    menu:
+      main:
+        - identifier: home
+          name: Home
+          url: /
+          weight: 4
+        - identifier: posts
+          name: Posts
+          url: posts/
+          weight: 5
+
+params:
+  displayFullLangName: true
+  disableLangToggle: true
 
 enableInlineShortcodes: true 
 enableEmoji: true 
