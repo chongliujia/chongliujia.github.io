@@ -1,5 +1,5 @@
 +++
-title = 'Chapter 001｜现代密码学基础与量子计算的威胁'
+title = 'QGenesis Crypto｜从零构建后量子密码学 ｜Chapter 001｜现代密码学基础与量子计算的威胁'
 date = 2026-12-18
 draft = false
 math = true
@@ -8,6 +8,8 @@ summary = '从哈希、签名和模运算入手，理解 Shor 与 Grover 如何�
 +++
 
 *QGenesis Crypto · Chapter 001*
+
+[GitHub 项目仓库 · chongliujia/qgenesis-crypto](https://github.com/chongliujia/qgenesis-crypto)
 
 > 本章目标：建立现代密码学的基本概念，区分哈希、对称加密、数字签名和密钥封装；理解模运算及经典公钥密码的数学基础；初步理解 Shor 与 Grover 算法对密码学的影响。
 

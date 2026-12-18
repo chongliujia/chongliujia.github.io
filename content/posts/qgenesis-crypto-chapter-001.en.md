@@ -1,5 +1,5 @@
 +++
-title = 'Chapter 001 | Foundations of Modern Cryptography and the Threat of Quantum Computing'
+title = 'QGenesis Crypto | Building Post-Quantum Cryptography from Scratch | Chapter 001 | Foundations of Modern Cryptography and the Threat of Quantum Computing'
 date = 2026-12-18
 draft = false
 math = true
@@ -8,6 +8,8 @@ summary = 'Learn how hashes, signatures, and modular arithmetic work, see how Sh
 +++
 
 *QGenesis Crypto · Chapter 001*
+
+[GitHub project repository · chongliujia/qgenesis-crypto](https://github.com/chongliujia/qgenesis-crypto)
 
 > **Chapter goals.** Learn the basics of modern cryptography, distinguish hashing, symmetric encryption, digital signatures, and key encapsulation, understand modular arithmetic and the mathematical foundations of classical public-key cryptography, and see how Shor's and Grover's algorithms affect these systems.
 
