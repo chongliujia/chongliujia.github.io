@@ -1,7 +1,7 @@
 +++
 title = 'Chapter 001｜现代密码学基础与量子计算的威胁'
 date = 2026-12-18
-draft = false
+draft = true
 math = true
 categories = ['密码学']
 summary = '从哈希、签名和模运算入手，理解 Shor 与 Grover 如何影响密码系统，并完成第一个 Rust 数学实验。'
