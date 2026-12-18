@@ -1,22 +1,16 @@
 +++
 title = 'Chapter 001｜现代密码学基础与量子计算的威胁'
 date = 2026-12-18
-draft = true
+draft = false
 math = true
 categories = ['密码学']
 summary = '从哈希、签名和模运算入手，理解 Shor 与 Grover 如何影响密码系统，并完成第一个 Rust 数学实验。'
 +++
 
-*QGenesis Crypto · 入门精讲版 v1.2 · Chapter 001*
+*QGenesis Crypto · Chapter 001*
 
-> 本章目标：建立现代密码学的基本概念，区分哈希、对称加密、数字签名和密钥封装；理解模运算及经典公钥密码的数学基础；初步理解 Shor 与 Grover 算法对密码学的影响；完成第一个 Rust 数学实验。
+> 本章目标：建立现代密码学的基本概念，区分哈希、对称加密、数字签名和密钥封装；理解模运算及经典公钥密码的数学基础；初步理解 Shor 与 Grover 算法对密码学的影响。
 
-**课程定位：** 零基础入门\
-**建议用时：** 4–6 小时（建议分三个阶段）\
-**工程产出：** 模运算、GCD、模幂教学模块及边界测试\
-**状态：** 教学代码；未经过密码学安全验证，不用于真实密钥或资产。
-
-文章从基本概念与手算入手，配有 Python 对照和 Rust 实验。只需初等算术与基本编程知识。可以先读第 1–2 节理解密码原语，再读第 3–5 节了解模运算和量子算法，最后看第 6 节的 Rust 实现。
 
 ## 1｜密码学究竟在解决什么问题？
 
@@ -1537,7 +1531,6 @@ cargo test
 cargo test --release
 ```
 
-原3个测试加本次新增5个测试函数，共8个单元测试函数（假设没有其他模块）。release 和 debug 都要测试，因为编译优化与溢出行为可能不同。测试通过代表这些断言在所用工具链和平台上成立，不代表生产密码学验证或安全审计完成。
 
 如果 Cargo 报无法找到 mod\_mul，请确认新代码与原三个函数放在同一个 `math.rs` 内；如果找不到 math 模块，请检查 `lib.rs` 与文件路径；若 q=0 时发生 panic，检查自己调用的是原 assert 接口还是 checked 包装。
 
@@ -1564,7 +1557,6 @@ for q in [1, 2, 5, 17, 3329, 8380417, U]:
 print(cases, "cases;", 3*cases, "assertions")
 ```
 
-原稿记录的 Python 实验共运行 7,028 组输入，21,084 个数学断言全部通过，并核对了 RSA/DH、SHA3-256/HMAC、生日概率、Shor 玩具周期与 Grover 四元素振幅。发布前使用 Rust 1.89.0 运行 `cargo test` 和 `cargo test --release`，两个配置各通过 8 项单元测试。
 
 ## 参考资料
 
@@ -1575,7 +1567,6 @@ print(cases, "cases;", 3*cases, "assertions")
 - [NIST FIPS 202](https://csrc.nist.gov/pubs/fips/202/final)：SHA-3 标准；[FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)、[FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)、[FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)：PQC 正式标准与勘误入口。
 - [Rust 官方教程](https://doc.rust-lang.org/book/)：函数、模块、所有权、错误处理与测试；[i64 文档](https://doc.rust-lang.org/std/primitive.i64.html)：rem\_euclid 的定义。
 
-需要进一步深化时，使用现有的 《Volume I｜现代密码学基础》、《Volume II｜密码学数学基础》、《Volume III｜量子计算与量子信息》。这是一章零基础入口，不需要把整个高级教材一次读完。
 
 ## 下一章预告
 
