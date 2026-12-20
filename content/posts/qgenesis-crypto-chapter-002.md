@@ -1,5 +1,5 @@
 +++
-title = 'Chapter 002｜二进制、位运算与布尔代数'
+title = 'QGenesis Crypto｜从零构建后量子密码学 ｜ Chapter 002｜二进制、位运算与布尔代数'
 date = 2026-12-20
 draft = false
 math = true

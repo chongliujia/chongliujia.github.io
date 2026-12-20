@@ -1,5 +1,5 @@
 +++
-title = 'Chapter 002 | Binary, Bitwise Operations, and Boolean Algebra'
+title = 'QGenesis Crypto | Building Post-Quantum Cryptography from Scratch | Chapter 002 | Binary, Bitwise Operations, and Boolean Algebra'
 date = 2026-12-20
 draft = false
 math = true
