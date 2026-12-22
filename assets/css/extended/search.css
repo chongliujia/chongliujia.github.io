@@ -1,0 +1,41 @@
+.searchbox input {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 400;
+    background: var(--entry);
+    border: 1px solid var(--tertiary);
+}
+
+.searchbox input:focus {
+    border-color: var(--primary);
+}
+
+.searchbox [role="status"],
+.searchResults p {
+    margin-top: 0.5rem;
+    color: var(--secondary);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.searchResults li {
+    padding: 0;
+}
+
+.searchResults a {
+    width: 100%;
+    padding: 1rem;
+    font-weight: 600;
+}
+
+.searchResults mark {
+    background: #beece3;
+    color: #104b44;
+    border-radius: 0.15em;
+}
+
+[data-theme="dark"] .searchResults mark {
+    background: #23564f;
+    color: #c4fff5;
+}

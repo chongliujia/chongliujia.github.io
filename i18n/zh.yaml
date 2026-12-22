@@ -2,3 +2,17 @@ home_title: 技术学习笔记
 home_topics: 按主题阅读
 home_recent: 近期文章
 home_all_posts: 查看全部文章
+rss_subscribe: RSS 订阅
+search_results: 搜索结果
+search_empty: 没有找到相关文章，试试更短的关键词。
+search_error: 搜索索引加载失败，请刷新页面重试。
+search_loading: 正在加载文章索引…
+font_size: 正文字号
+font_small: 小
+font_medium: 中
+font_large: 大
+copy_failed: 请手动复制
+chapters: 系列目录
+chapter_previous: 上一章
+chapter_next: 下一章
+related_posts: 相关阅读

@@ -1,5 +1,6 @@
 baseURL: https://chongliujia.github.io
 defaultContentLanguage: zh
+hasCJKLanguage: true
 title: Chongliu's blog
 subtitle: The blog is my learning notes
 theme: PaperMod
@@ -23,10 +24,29 @@ languages:
           name: Posts
           url: posts/
           weight: 5
+        - identifier: search
+          name: Search
+          url: search/
+          weight: 7
+        - identifier: about
+          name: About
+          url: about/
+          weight: 10
 
 params:
   displayFullLangName: true
-  disableLangToggle: true
+  showRssButtonInSectionTermList: true
+
+outputs:
+  home: [HTML, RSS, JSON]
+
+related:
+  includeNewer: true
+  indices:
+    - name: categories
+      weight: 80
+    - name: tags
+      weight: 100
 
 enableInlineShortcodes: true 
 enableEmoji: true 
@@ -51,7 +71,7 @@ markup:
 cascade:
   params:
     showToc: true
-    useHugoToc: true
+    showReadingTime: true
   target:
     kind: page
     path: /posts/**
@@ -59,15 +79,19 @@ cascade:
 menu:
   main:
     - identifier: home
-      name: 🏠Home
+      name: 首页
       url: /
       weight: 4
     - identifier: posts
-      name: 📃Posts
+      name: 文章
       url: posts
       weight: 5
+    - identifier: search
+      name: 搜索
+      url: search/
+      weight: 7
     - identifier: about
-      name: 👨About
+      name: 关于
       url: about
       weight: 10
 

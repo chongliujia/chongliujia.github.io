@@ -16,8 +16,19 @@
 
 {{ with where site.RegularPages "Section" "posts" }}
 <section class="home-recent" aria-labelledby="home-recent-title">
-  <h2 id="home-recent-title">{{ i18n "home_recent" }}</h2>
-  {{ range first 3 .ByDate.Reverse }}
+  <header class="recent-heading">
+    <h2 id="home-recent-title">{{ i18n "home_recent" }}</h2>
+    {{ with (site.GetPage "/posts").OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}" type="application/rss+xml">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+        <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
+      </svg>
+      {{ i18n "rss_subscribe" }}
+    </a>
+    {{ end }}
+  </header>
+  {{ range first 5 .ByDate.Reverse }}
   <article class="post-entry">
     <header class="entry-header">
       <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>

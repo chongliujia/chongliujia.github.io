@@ -1,0 +1,261 @@
+.post-single {
+    --reading-accent: #0a7068;
+}
+
+[data-theme="dark"] .post-single {
+    --reading-accent: #81d5c9;
+}
+
+.reading-progress {
+    position: fixed;
+    z-index: 10;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--reading-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+.reader-tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+.reader-size:not([hidden]) {
+    grid-area: 1 / 2;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--secondary);
+}
+
+.reader-size span {
+    margin-inline-end: 0.5rem;
+}
+
+.reader-size button {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border-radius: var(--radius);
+}
+
+.reader-size button:hover,
+.series a:hover {
+    background: var(--code-bg);
+}
+
+.reader-size button[aria-pressed="true"] {
+    color: var(--theme);
+    background: var(--primary);
+}
+
+.post-content[data-size="small"] {
+    font-size: 1rem;
+}
+
+.post-content[data-size="large"] {
+    font-size: 1.25rem;
+}
+
+.post-content[data-size="large"] h3 {
+    font-size: 1.25em;
+}
+
+.post-content[data-size="large"] h2 {
+    font-size: 1.5em;
+}
+
+.post-content[data-size="large"] h4 {
+    font-size: 1.1em;
+}
+
+.series {
+    grid-area: 1 / 1 / 2 / -1;
+}
+
+.series summary {
+    width: fit-content;
+    line-height: 2.25rem;
+    font-weight: 600;
+}
+
+.series summary span {
+    margin-inline-start: 0.35rem;
+    font-weight: 400;
+    color: var(--secondary);
+}
+
+.series nav {
+    margin-top: 0.5rem;
+    padding: 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.series nav > * {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 5px;
+}
+
+.series [aria-current],
+.reader-outline [aria-current] {
+    color: var(--reading-accent);
+    font-weight: 600;
+}
+
+.series [aria-current] {
+    background: var(--code-bg);
+}
+
+.reader-outline {
+    font-size: 0.9375rem;
+}
+
+.reader-outline .inner {
+    margin: 0 0.75rem;
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.reader-outline li {
+    list-style: none;
+}
+
+.reader-outline li ul {
+    margin-inline-start: 0.8rem;
+}
+
+.reader-outline a {
+    display: block;
+    padding: 0.25rem 0.625rem;
+    line-height: 1.5;
+    border-inline-start: 2px solid transparent;
+    overflow-wrap: anywhere;
+}
+
+.reader-outline a[aria-current] {
+    border-color: currentColor;
+}
+
+.post-content :is(h2, h3) {
+    scroll-margin-top: 1.25rem;
+}
+
+/* Keep the reading column centered. Reserve the right margin only on wide screens. */
+@media (min-width: 80rem) {
+    .reader-outline {
+        position: absolute;
+        inset-block: calc(2 * var(--gap));
+        inset-inline-start: calc(100% + 0.75rem);
+        width: min(17rem, (100vw - var(--main-width)) / 2 - 5rem);
+        font-size: 0.875rem;
+    }
+
+    .reader-outline details.toc {
+        position: sticky;
+        top: 1.5rem;
+        background: transparent;
+        border: none;
+    }
+
+    .reader-outline details.toc summary {
+        padding-inline: 0;
+    }
+
+    .reader-outline .inner {
+        margin: 0.5rem 0;
+        max-height: calc(100vh - 12rem);
+        scrollbar-width: thin;
+    }
+
+    .reader-outline a:not([aria-current]) {
+        color: var(--secondary);
+    }
+}
+
+.post-content pre:has(.code-tools) {
+    border-radius: var(--radius);
+    background: var(--code-block-bg) !important;
+}
+
+.code-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0.5rem 0 0.75rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--code-block-bg);
+    color: #b8bac2;
+    font-size: 0.8125rem;
+    user-select: none;
+}
+
+.code-tools button {
+    padding: 0.25rem 0.5rem;
+    font-family: system-ui, sans-serif;
+    border-radius: 5px;
+    color: #eee;
+    background: #ffffff14;
+}
+
+.code-tools button:hover {
+    background: #ffffff30;
+}
+
+.chapter-links,
+.related-posts {
+    display: grid;
+    gap: 0.75rem;
+    border-top: 1px solid var(--border);
+    padding-top: var(--gap);
+    margin-top: var(--gap);
+    font-size: 1rem;
+}
+
+.chapter-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chapter-links span {
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 0.3rem;
+    color: var(--secondary);
+}
+
+.chapter-links [rel="next"] {
+    grid-column: -2;
+    text-align: end;
+}
+
+.related-posts h2 {
+    font-size: 1.125rem;
+}
+
+:is(.chapter-links, .related-posts) a:hover {
+    color: var(--reading-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (max-width: 36rem) {
+    .reader-size span {
+        display: none;
+    }
+
+    .chapter-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .reading-progress, .reader-tools, .reader-outline, .code-tools, .chapter-links, .related-posts {
+        display: none;
+    }
+}

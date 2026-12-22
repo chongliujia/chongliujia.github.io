@@ -1,0 +1,37 @@
+{{ if eq .Section "posts" }}
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="reader-tools">
+  {{ with partialCached "chapters.html" . .RelPermalink }}
+  <details class="series">
+    <summary>{{ i18n "chapters" }} <span>{{ .position }} / {{ len .chapters }}</span></summary>
+    <nav aria-label="QGenesis Crypto">
+      {{ range .chapters }}
+        {{ if eq .url $.RelPermalink }}
+        <span aria-current="page">{{ .title }}</span>
+        {{ else }}
+        <a href="{{ .url }}">{{ .title }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+  </details>
+  {{ end }}
+  <div class="reader-size" role="group" aria-label="{{ i18n "font_size" }}" hidden>
+    <span>{{ i18n "font_size" }}</span>
+    {{ range $i, $size := slice "small" "medium" "large" }}
+    {{ $label := i18n (printf "font_%s" $size) }}
+    <button type="button" data-size="{{ $size }}" aria-label="{{ $label }}" title="{{ $label }}">
+      {{- if eq site.Language.Lang "en" }}{{ index (slice "A−" "A" "A+") $i }}{{ else }}{{ $label }}{{ end -}}
+    </button>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
+{{ if in .TableOfContents "<a " }}
+<aside class="reader-outline" aria-label="{{ i18n "toc" }}">
+  <details class="toc" {{ if .Param "TocOpen" }}open{{ end }}>
+    <summary accesskey="c"><span class="title">{{ i18n "toc" }}</span></summary>
+    <div class="inner">{{ .TableOfContents }}</div>
+  </details>
+</aside>
+{{ end }}

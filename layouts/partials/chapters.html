@@ -1,0 +1,25 @@
+{{- /* Match translated filenames, independent of article dates and title punctuation. */ -}}
+{{- $series := dict -}}
+{{- $pattern := "^qgenesis-crypto-chapter-[0-9]+$" -}}
+{{- if findRE $pattern .File.TranslationBaseName -}}
+  {{- $chapters := slice -}}
+  {{- range where .CurrentSection.RegularPages "File.TranslationBaseName" "like" $pattern -}}
+    {{- $number := strings.TrimPrefix "qgenesis-crypto-chapter-" .File.TranslationBaseName -}}
+    {{- $title := replaceRE "^.*Chapter [0-9]+ *[｜|] *" "" .LinkTitle -}}
+    {{- $chapters = $chapters | append (dict "number" (int (strings.TrimLeft "0" $number))
+        "title" (printf "Chapter %s · %s" $number $title) "url" .RelPermalink) -}}
+  {{- end -}}
+  {{- $chapters = sort $chapters "number" -}}
+  {{- range $i, $chapter := $chapters -}}
+    {{- if eq $chapter.url $.RelPermalink -}}
+      {{- $series = dict "chapters" $chapters "position" (add $i 1) -}}
+      {{- if gt $i 0 -}}
+        {{- $series = merge $series (dict "previous" (index $chapters (sub $i 1))) -}}
+      {{- end -}}
+      {{- if lt (add $i 1) (len $chapters) -}}
+        {{- $series = merge $series (dict "next" (index $chapters (add $i 1))) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $series -}}

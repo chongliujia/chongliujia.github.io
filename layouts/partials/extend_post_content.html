@@ -1,0 +1,29 @@
+{{ if eq .Section "posts" }}
+  {{ $neighbors := slice }}
+  {{ with partialCached "chapters.html" . .RelPermalink }}
+  <nav class="chapter-links" aria-label="{{ i18n "chapters" }}">
+    {{ with .previous }}
+    {{ $neighbors = $neighbors | append .url }}
+    <a rel="prev" href="{{ .url }}"><span>← {{ i18n "chapter_previous" }}</span>{{ .title }}</a>
+    {{ end }}
+    {{ with .next }}
+    {{ $neighbors = $neighbors | append .url }}
+    <a rel="next" href="{{ .url }}"><span>{{ i18n "chapter_next" }} →</span>{{ .title }}</a>
+    {{ end }}
+  </nav>
+  {{ end }}
+
+  {{ $related := (where site.RegularPages "Section" "posts").Related . }}
+  {{ with first 3 (where $related "RelPermalink" "not in" $neighbors) }}
+  <nav class="related-posts" aria-labelledby="related-title">
+    <h2 id="related-title">{{ i18n "related_posts" }}</h2>
+    {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  </nav>
+  {{ end }}
+
+  {{ with resources.Get "js/reader.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"
+          data-copy="{{ i18n "code_copy" }}" data-copied="{{ i18n "code_copied" }}"
+          data-failed="{{ i18n "copy_failed" }}"></script>
+  {{ end }}
+{{ end }}

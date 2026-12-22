@@ -13,17 +13,80 @@
     margin-bottom: calc(var(--gap) * 1.5);
 }
 
-.home-recent > h2 {
-    margin-bottom: var(--content-gap);
+.logo > a {
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
 }
 
-.home-recent .entry-header h3 {
-    font-size: 24px;
+.menu a,
+.lang-menu a,
+.home-topics .terms-tags a {
+    font-size: 0.9375rem;
+}
+
+.page-header h1,
+.post-title {
+    font-size: clamp(1.625rem, 1.375rem + 1.1vw, 2.125rem);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+.home-topics > h2,
+.recent-heading h2 {
+    font-size: clamp(1.25rem, 1.125rem + 0.4vw, 1.5rem);
     line-height: 1.3;
 }
 
+.recent-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: var(--content-gap);
+}
+
+.recent-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
+
+.recent-heading a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.post-entry .entry-header :is(h2, h3) {
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+    line-height: 1.35;
+    text-wrap: balance;
+}
+
 .post-entry .entry-content {
+    font-size: 0.9375rem;
+    line-height: 1.65;
     -webkit-line-clamp: 3;
+}
+
+.post-content {
+    font-size: clamp(1.0625rem, 1rem + 0.16vw, 1.125rem);
+    line-height: 1.75;
+}
+
+.post-content h2 {
+    font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+    line-height: 1.3;
+}
+
+.post-content h3 {
+    font-size: clamp(1.1875rem, 1.125rem + 0.25vw, 1.375rem);
+    line-height: 1.35;
+}
+
+.post-content h4 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
 }
 
 .home-recent .entry-header a:hover,
@@ -31,4 +94,10 @@
 .home-all-posts {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+    .header-nav {
+        --header-height: 44px;
+    }
 }

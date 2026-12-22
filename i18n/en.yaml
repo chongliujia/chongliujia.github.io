@@ -2,3 +2,17 @@ home_title: Technical Notes
 home_topics: Browse by Topic
 home_recent: Recent Posts
 home_all_posts: View All Posts
+rss_subscribe: Subscribe via RSS
+search_results: Search results
+search_empty: No matching posts. Try a shorter keyword.
+search_error: Couldn’t load the search index. Refresh the page to try again.
+search_loading: Loading the search index…
+font_size: Text size
+font_small: Small
+font_medium: Medium
+font_large: Large
+copy_failed: Copy manually
+chapters: Series contents
+chapter_previous: Previous chapter
+chapter_next: Next chapter
+related_posts: Related posts
