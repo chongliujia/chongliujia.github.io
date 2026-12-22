@@ -147,13 +147,22 @@
     scroll-margin-top: 1.25rem;
 }
 
-/* Keep the reading column centered. Reserve the right margin only on wide screens. */
-@media (min-width: 80rem) {
+/* Keep the text centered until the outline needs more room on the right. */
+@media (min-width: 64rem) {
+    .main:has(.reader-outline) {
+        --outline-width: clamp(13rem, (100vw - var(--main-width)) / 2 - 5rem, 17rem);
+        --outline-offset: 0.75rem;
+        margin-inline-end: max(
+            (100% - var(--main-width)) / 2 - var(--gap),
+            var(--outline-width) + var(--outline-offset) + var(--gap)
+        );
+    }
+
     .reader-outline {
         position: absolute;
         inset-block: calc(2 * var(--gap));
-        inset-inline-start: calc(100% + 0.75rem);
-        width: min(17rem, (100vw - var(--main-width)) / 2 - 5rem);
+        inset-inline-start: calc(100% + var(--outline-offset));
+        width: var(--outline-width);
         font-size: 0.875rem;
     }
 

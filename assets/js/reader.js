@@ -60,7 +60,7 @@
         link,
         heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
     })).filter(section => section.heading);
-    const wide = matchMedia("(min-width: 80rem)");
+    const wide = matchMedia("(min-width: 64rem)");
     if (toc) {
         const initiallyOpen = toc.open;
         const adjust = () => { toc.open = wide.matches || initiallyOpen; };
